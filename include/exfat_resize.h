@@ -166,6 +166,8 @@ const char *exfat_resize_error_string(enum exfat_resize_error error);
  * holds every complete message, including its terminating NUL. Smaller buffers
  * receive a truncated, NUL-terminated message.
  * event and buffer must be nonnull; capacity must be greater than zero.
+ * The capacity bytes starting at buffer must not overlap any byte of the event
+ * object designated by event.
  * Unknown event codes/reasons are rendered numerically. No allocation or I/O;
  * safe to call from report_event or concurrently. Wording may change between releases.
  */

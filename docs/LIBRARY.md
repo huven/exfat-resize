@@ -356,7 +356,8 @@ severity prefix, device path, or trailing newline. A 256-byte buffer holds every
 complete message, including the terminating NUL, even for maximum numeric
 values and unknown codes or reasons. A smaller buffer receives a truncated,
 NUL-terminated message. `event` and `buffer` must be nonnull, and `capacity`
-must be greater than zero. The function has no return
+must be greater than zero. The `capacity` bytes starting at `buffer` must not
+overlap any byte of the event object designated by `event`. The function has no return
 value and does not report truncation. Unknown codes or reasons produce a numeric
 fallback that preserves diagnostic context.
 
