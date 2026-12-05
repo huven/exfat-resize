@@ -402,6 +402,7 @@ static enum exfat_resize_error move_cluster(
 	error = bitmap_bit(context, destination, 1);
 	if (error != EXFAT_RESIZE_SUCCESS)
 		return error;
+	/* Tail sources and destinations in the retained heap have disjoint physical ranges. */
 	error = exfat_resize_copy_cluster_run(volume, &volume->geometry, move->source, destination, 1);
 	if (error != EXFAT_RESIZE_SUCCESS)
 		return error;

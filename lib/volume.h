@@ -72,7 +72,12 @@ enum exfat_resize_error exfat_resize_load_cache(struct resize_volume *volume,
 enum exfat_resize_error exfat_resize_cluster_sector(
     const struct exfat_resize_geometry *geometry, uint32_t cluster, uint64_t *sector);
 
-/* Copies from the current volume geometry to target without synchronizing. */
+/* Copies from the current volume geometry to target without synchronizing.
+ * Both geometries must use the same sectors_per_cluster, and the complete
+ * source and target physical sector ranges must be valid and disjoint.
+ * Uses volume->io_buffer as scratch, overwriting its contents. Checks
+ * cancellation before each I/O batch, respecting the operation's deferral.
+ * The caller owns synchronization and cancellation deferral. */
 enum exfat_resize_error exfat_resize_copy_cluster_run(struct resize_volume *volume,
     const struct exfat_resize_geometry *target,
     uint32_t source_cluster,
