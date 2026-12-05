@@ -246,6 +246,7 @@ static enum exfat_resize_error move_displaced_clusters(struct grow_context *cont
 		error = map_cluster(&context->plan, source_cluster, &target_cluster);
 		if (error != EXFAT_RESIZE_SUCCESS)
 			return error;
+		/* Copied destinations lie beyond the original heap, so physical ranges are disjoint. */
 		error = exfat_resize_copy_cluster_run(context->volume, &context->plan.target,
 		    source_cluster, target_cluster, source_index - run_start);
 		if (error != EXFAT_RESIZE_SUCCESS)
