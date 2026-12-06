@@ -437,7 +437,7 @@ static enum exfat_resize_error scan_file_entry_set(struct resize_directory *cont
 
 	target_stream = source_stream;
 	if (rewriting) {
-		error = scan->transform(scan->context, owner, &source_stream, is_directory, &target_stream);
+		error = scan->transform(scan->context, owner, &source_stream, &target_stream);
 		if (error != EXFAT_RESIZE_SUCCESS)
 			return error;
 		if (target_stream.data_length != source_stream.data_length)
@@ -525,7 +525,7 @@ static enum exfat_resize_error scan_system_entry(struct resize_directory *contex
 	}
 	if (scan->transform != NULL) {
 		replacement = stream;
-		error = scan->transform(scan->context, owner, &stream, 0, &replacement);
+		error = scan->transform(scan->context, owner, &stream, &replacement);
 		if (error != EXFAT_RESIZE_SUCCESS)
 			return error;
 		if (owner->kind == DIRECTORY_OWNER_UPCASE && replacement.data_length != stream.data_length)
@@ -710,11 +710,9 @@ struct targeted_edit {
 static enum exfat_resize_error replace_observed_allocation(void *context,
     const struct directory_reference *owner,
     const struct allocation_stream *stream,
-    int is_directory,
     struct allocation_stream *replacement)
 {
 	const struct targeted_edit *edit = context;
-	(void)is_directory;
 	if (stream->first_cluster != edit->expected->first_cluster ||
 	    stream->data_length != edit->expected->data_length ||
 	    stream->no_fat_chain != edit->expected->no_fat_chain ||

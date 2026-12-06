@@ -56,7 +56,6 @@ struct directory_scan {
 	enum exfat_resize_error (*transform)(void *context,
 	    const struct directory_reference *owner,
 	    const struct allocation_stream *stream,
-	    int is_directory,
 	    struct allocation_stream *replacement);
 };
 

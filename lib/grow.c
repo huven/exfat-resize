@@ -176,13 +176,11 @@ static enum exfat_resize_error observe_growth_allocation(void *opaque,
 static enum exfat_resize_error transform_growth_allocation(void *opaque,
     const struct directory_reference *owner,
     const struct allocation_stream *stream,
-    int is_directory,
     struct allocation_stream *replacement)
 {
 	struct grow_context *context = opaque;
 	enum exfat_resize_error error;
 	uint32_t count;
-	(void)is_directory;
 	*replacement = *stream;
 	if (owner->kind == DIRECTORY_OWNER_BITMAP) {
 		*replacement = context->allocation.new_bitmap;
