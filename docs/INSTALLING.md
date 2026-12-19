@@ -137,6 +137,16 @@ destination prefix. To choose another prefix:
 cmake --install build --config Release --prefix /your/prefix
 ```
 
+On Windows, the executable is installed as `<prefix>\bin\exfat-resize.exe`
+by default. If you set a custom `CMAKE_INSTALL_BINDIR`, use that directory
+instead of `bin`. To run the `.\exfat-resize.exe` examples, first change to
+the directory containing the installed executable:
+
+```powershell
+cd 'C:\your\prefix\bin'
+.\exfat-resize.exe --version
+```
+
 The full install includes the CLI, static library, public header, CMake package
 files, and a manual page on Linux and macOS. Documentation and the exact MIT
 license are installed under CMake's `CMAKE_INSTALL_DOCDIR`, with guides in its

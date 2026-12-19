@@ -117,11 +117,11 @@ appropriate platform tool. See [partition resizing](PARTITIONING.md).
 Physical-disk paths such as `\\.\PhysicalDrive0` and other Windows device
 namespace forms are not supported as command targets.
 
-Run the CLI from the extracted release directory. For growth, the image file
-must already be large enough for the desired filesystem size. For shrink, keep
-its original length until the filesystem shrink succeeds, then truncate it to
-the exact byte count reported by the CLI. Follow [Windows images](#windows-images)
-for the complete steps.
+Run the CLI from the directory containing `exfat-resize.exe`. For growth, the
+image file must already be large enough for the desired filesystem size. For
+shrink, keep its original length until the filesystem shrink succeeds, then
+truncate it to the exact byte count reported by the CLI. Follow
+[Windows images](#windows-images) for the complete steps.
 
 An image is presented to the filesystem as a device with 512-byte sectors.
 Resizing an image normally does not require Administrator privileges, but the
@@ -295,9 +295,9 @@ before mounting it and verifying your files.
 
 ### Windows images
 
-These examples use Windows PowerShell 5.1 or newer from the extracted release
-folder. Replace the image path with an existing raw image containing just the
-exFAT filesystem, and complete [the image checks](#checking-an-image) first.
+These examples use Windows PowerShell 5.1 or newer from the directory containing
+`exfat-resize.exe`. Replace the image path with an existing raw image containing
+just the exFAT filesystem, and complete [the image checks](#checking-an-image) first.
 Keep the image detached and unavailable to other processes. Administrator
 privileges are normally unnecessary for a regular file you can read and write.
 
