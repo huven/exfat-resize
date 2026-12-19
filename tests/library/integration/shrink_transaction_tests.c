@@ -25,6 +25,8 @@ struct monitor_state {
 	size_t cancel_at;
 	size_t allocations_before_writes;
 	size_t stage_start[6];
+	size_t source_ready_count;
+	struct exfat_resize_event source_ready_event;
 	uint32_t target_clusters;
 	int validate_only;
 	int cancel;
@@ -43,6 +45,10 @@ static void event(void *opaque, const struct exfat_resize_event *value)
 		return;
 	CHECK(value->values[0] < 6);
 	state->stage_start[value->values[0]] = state->memory->operation_index;
+	if (value->values[0] == EXFAT_RESIZE_STAGE_SOURCE_READY) {
+		++state->source_ready_count;
+		state->source_ready_event = *value;
+	}
 	if (value->values[0] == EXFAT_RESIZE_STAGE_PREPARING) {
 		state->allocations_before_writes = state->allocator->allocation_attempts;
 		if (state->validate_only)
@@ -57,13 +63,23 @@ static enum exfat_resize_error resize(
 	struct exfat_resize_monitor monitor = {
 		.context = state, .cancellation_requested = cancelled, .report_event = event
 	};
-	enum exfat_resize_error error = exfat_fixture_resize_with_monitor(&f->memory.device,
+	const uint64_t original_size = f->geometry.volume_sector_count * f->memory.device.sector_size;
+	enum exfat_resize_error error;
+	state->source_ready_count = 0;
+	error = exfat_fixture_resize_with_monitor(&f->memory.device,
 	    f->geometry.cluster_heap_offset +
 	        (uint64_t)state->target_clusters * f->geometry.sectors_per_cluster,
 	    &callbacks, &monitor, stage);
 	CHECK(test_allocator_is_clean(state->allocator));
 	if (*stage != EXFAT_RESIZE_STAGE_PREFLIGHT)
 		CHECK(state->allocator->allocation_attempts == state->allocations_before_writes);
+	if (*stage == EXFAT_RESIZE_STAGE_SOURCE_READY) {
+		CHECK(state->source_ready_count == 1);
+		CHECK(state->source_ready_event.values[1] == original_size);
+		CHECK(state->source_ready_event.values[2] == 0);
+	} else {
+		CHECK(state->source_ready_count == 0);
+	}
 	return error;
 }
 
