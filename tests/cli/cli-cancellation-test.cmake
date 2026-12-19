@@ -62,8 +62,9 @@ foreach(mode shrink shrink-cleanup-failure)
     )
     set(combined "${output}${error}")
     if(mode STREQUAL "shrink")
+        # Original fixture bytes: (104 + 10000) * 512, not the requested target.
         if(NOT result EQUAL 130 OR NOT combined MATCHES "original-size filesystem is clean"
-                OR NOT combined MATCHES "clean filesystem remains at")
+                OR NOT combined MATCHES "clean filesystem remains at 5173248 bytes")
             message(FATAL_ERROR "shrink cancellation failed (${result}):\n${combined}")
         endif()
     else()
